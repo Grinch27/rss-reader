@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>阅流</title><link rel="stylesheet" href="reader.css"></head>
+<body>
+<header><h1>阅流</h1><p id="status" role="status">加载中</p><button id="refresh">刷新</button><button id="settings">设置</button><button id="sync-open">GitHub 同步</button></header>
+<main>
+<aside aria-label="订阅导航"><nav><button id="all">全部</button><button id="unread">未读</button><button id="favorites">收藏</button></nav><h2>订阅</h2><div id="feeds"></div></aside>
+<section aria-label="文章列表"><div class="toolbar"><input id="search" type="search" placeholder="搜索" aria-label="搜索文章"><button id="mark-all">全部标为已读</button></div><p id="count"></p><ul id="list"></ul><button id="more" hidden>显示更多</button></section>
+<article aria-label="文章正文"><h2 id="title">选择一篇文章</h2><p id="meta"></p><div class="toolbar"><button id="star" disabled>收藏全文</button><button id="read" disabled>标为已读</button><a id="original" hidden target="_blank" rel="noopener noreferrer">原文</a></div><div id="body"></div></article>
+</main>
+<dialog id="preferences"><form method="dialog"><h2>阅读设置</h2><label>主题 <select id="theme"><option value="system">系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label><label>字号 <input id="font-size" type="range" min="15" max="25"></label><label><input id="auto-read" type="checkbox"> 打开文章自动标为已读</label><h3>订阅分组与隐藏</h3><div id="feed-settings"></div><button>关闭</button></form></dialog>
+<dialog id="sync-dialog"><h2>个人状态同步</h2><p>仅连接新私有 Data 仓库。令牌仅保存在当前页面内存，不自动连接旧仓库。</p><form id="connect-form"><label>GitHub 授权令牌 <input id="token" type="password" autocomplete="off" required></label><button id="connect" type="submit">连接并同步</button></form><p id="sync-status" role="status">未连接</p><button id="sync-now" disabled>立即同步</button><button id="disconnect" disabled>断开</button><form method="dialog"><button>关闭</button></form></dialog>
+<p id="notice" role="status"></p>
+<script src="vendor/purify.min.js"></script><script type="module" src="reader.js"></script>
+</body></html>
